@@ -1,25 +1,28 @@
 import { PRODUCTS } from "./data/products.js";
 import { isExpired } from "./utils/date.js";
+import { addProduct } from "./services/productService.js";
+
+
+console.log("Liste complète des produits :");
+PRODUCTS.forEach(p => console.log(p));
+
+console.log("\nNoms des produits :");
+PRODUCTS.forEach(p => console.log(p.name));
+
 
 const expired = PRODUCTS.filter(p => isExpired(p.expiryDate));
-console.log("Produits expirés :", expired);
+console.log("\nProduits expirés :", expired);
+
 
 const total = PRODUCTS.reduce((somme, p) => somme + p.price * p.quantity, 0);
-console.log("Valeur totale du stock :", total, "MAD");
+console.log("\nValeur totale du stock :", total, "MAD");
+
 
 const promo = PRODUCTS.filter(p => p.tags.includes("promo"));
-console.log("Produits en promo :", promo.map(p => p.name));
+console.log("\nProduits en promotion :", promo.map(p => p.name));
 
 const sorted = [...PRODUCTS].sort((a, b) => a.price - b.price);
-console.log("Tri par prix croissant :", sorted.map(p => p.name));
-
-const delay = (ms) => new Promise(res => setTimeout(res, ms));
-
-const addProduct = async (list, newP) => {
-  await delay(300);
-  const id = Math.max(...list.map(p => p.id)) + 1;
-  return [...list, { id, ...newP }];
-};
+console.log("\nTri par prix croissant :", sorted.map(p => p.name));
 
 const newList = await addProduct(PRODUCTS, {
   name: "Savon",
@@ -30,4 +33,4 @@ const newList = await addProduct(PRODUCTS, {
   tags: ["hygiene"]
 });
 
-console.log("Après ajout :", newList.length, "produits");
+console.log("\nAprès ajout :", newList.length, "produits");

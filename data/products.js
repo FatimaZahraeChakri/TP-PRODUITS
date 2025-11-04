@@ -40,3 +40,4 @@ export const PRODUCTS = [
     tags: ["sucré"]
   }
 ];
+
